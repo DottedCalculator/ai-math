@@ -1,13 +1,8 @@
 import Goldbach.Weights.Perturbation
 
-/-!
-# A two-scale L² bound
+/-! Separate the terms supported outside B from those meeting B.
+Only the latter incur the sum of local errors over B. -/
 
-At primes outside B (where no deletion label is active), we only need the
-envelope to decrease when those primes are removed. Thus we can keep the
-small tail of the deletion polynomial. All other perturbations pay the
-factor ∑_{p∈B} err p before we discard the tail condition.
--/
 namespace Goldbach.Weights
 open Finset
 noncomputable section

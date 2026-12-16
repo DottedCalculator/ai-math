@@ -1,12 +1,8 @@
 import Goldbach.Mass
 import Mathlib.Analysis.Complex.Basic
 
-/-!
-# Weighted Bessel inequality from the absolute Gram matrix (§7)
-
-No assumption of orthogonality is needed. Rational frequencies, with
-the factor √b(d) already included, are the intended application.
--/
+/-! The Schur bound for the absolute Gram matrix gives the weighted
+Bessel inequality used in §7. -/
 
 namespace Goldbach
 open Finset ComplexConjugate

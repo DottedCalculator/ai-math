@@ -1,11 +1,8 @@
 import Goldbach.Assembly
 import Goldbach.Scales
 
-/-! # Consequences stated directly for odd integers
+/-! At X = N the two counts multiply to give at least N^(2−ε) triples. -/
 
-In Theorem 1 there are two nested counts, with a single lower bound
-function. This file multiplies those counts and specializes X to N.
--/
 namespace Goldbach
 open Filter Finset Real
 noncomputable section
@@ -86,7 +83,6 @@ def AbstractCount : Prop :=
 
 theorem count_of_theorem1 (h : Theorem1ii) : AbstractCount := by
   obtain ⟨c,C,B,hc,hC,hB,ht⟩ := h
-  -- Destructure the uniform lower-bound function before choosing ε.
   refine ⟨c,C,hc,hC,?_⟩
   intro ε he
   have ev := (ht.and ((nearLinear_square hB he).and (gap_shorter hC)))
@@ -105,7 +101,6 @@ theorem count_of_theorem1 (h : Theorem1ii) : AbstractCount := by
     (((hG.scale g hm).2.trans_lt hshort).trans_le (hw.size r (by simp)).1)
   exact ⟨hw,hq,hσ,hw.second_symmetry_iff hgr,hw.all_one⟩
 
-/-- An existence-only check whose conclusion uses no local definitions. -/
 theorem odd_of_theorem1 (h : Theorem1ii) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Odd N →
       ∃ g p q r : ℕ, 0 < g ∧ Even g ∧ N = (p+g)+q+r ∧ N = p+(q+g)+r ∧

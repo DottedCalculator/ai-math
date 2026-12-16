@@ -1,13 +1,7 @@
 import Goldbach.Assembly
 
-/-!
-# Choosing one edge before all the targets
-
-Isolates the §14 argument from the analytic work. The row predicates mark
-individual edges admitting suitable positive-mass sets of starts in each
-row separately. In particular a right-row marking for target N does not
-have to include data for any other target.
--/
+/-! The marked first edge is fixed before N. Its completion in the
+second row may depend on N. -/
 
 open Finset
 namespace Goldbach

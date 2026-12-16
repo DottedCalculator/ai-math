@@ -1,13 +1,7 @@
 import Analytic.Bessel
 
-/-!
-# Third prime by a signed sieve minorant
-
-Under a sparse expansion and *complete* coefficient estimates this module
-supplies the entire mixing input. It makes no error assumption about
-incomplete exponential sums. The minor arc and near-rational estimates
-come from Vaughan's inequality and the prime theorem in progressions.
--/
+/-! The signed minorant is positive only at isolated primes. Its average
+over the two rows is bounded below by separating the major and minor arcs. -/
 
 namespace Goldbach.Fourier
 open Finset

@@ -1,21 +1,7 @@
 import Goldbach.Local
 
-/-!
-# A fixed pattern for Theorem 1
-
-For the two-prime case there is a shorter way to generate the positions in
-§14. Start with a finite set of positive integers whose pairwise differences
-divide the smaller endpoint. Translate by a common multiple and adjoin
-that multiple. Every new difference divides the new smaller endpoint, and
-all old differences continue to work.
-
-Dilate by d = B j, where B is fixed and divisible by every difference and
-all the small primes. D = d B is a single supplemental modulus for the
-whole pattern. For each edge, d ∣ g ∣ D ∣ d². Thus g and D have exactly
-the same set of prime divisors. This avoids any uniformity assumption on
-the constants in an application of the asymptotic theorem with variable
-prescribed divisor.
--/
+/-! For every edge of width g the construction gives d ∣ g ∣ D ∣ d².
+In particular g and D have the same prime divisors. -/
 
 namespace Goldbach
 open Finset

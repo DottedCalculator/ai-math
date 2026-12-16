@@ -1,15 +1,9 @@
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.Tactic.Linarith
 
-/-!
-# Dirichlet analytic input, §4
+/-! The Euler factors removed when passing to an imprimitive character
+are nonzero for Re(s) > 0. -/
 
-The upstream theorem is for primitive characters. The primes in the
-sieve occur in progressions for arbitrary positive moduli. This module
-removes the primitive condition and proves the zero-free half-plane
-needed for logarithmic derivatives. The optional file VerifiedGRH.lean
-supplies the sole premise of these results from the upstream proof.
--/
 namespace Goldbach
 open DirichletCharacter
 

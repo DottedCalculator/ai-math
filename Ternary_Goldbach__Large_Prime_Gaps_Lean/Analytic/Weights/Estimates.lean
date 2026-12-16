@@ -2,13 +2,8 @@ import Analytic.Weights.Gram
 import Analytic.Weights.Transfer
 import Goldbach.Weights.Cap
 
-/-!
-# Quantitative outputs of the product construction
+/-! Complete means and twisted means of the divisor weights. -/
 
-All constants are explicit and tolerate losses in passing to the sums
-over actual intervals. In particular the first-prime gain is retained
-after reserving the full auxiliary weight for the neighbouring shifts.
--/
 namespace Goldbach.Weights
 open Finset Real
 noncomputable section

@@ -1,15 +1,8 @@
 import Goldbach.Weights.Design
 
-/-!
-# Dyadic construction of the one-coordinate profiles
-
-The paper uses integral expressions for its divisor coefficients.
-A step function works here. At scale 2^j T, give every squarefree divisor
-of logarithmic size ≤ 2^j T an additional coefficient 2^(-j). The gain is
-linear in the number of scales, while the mass is bounded independently of
-that number. No smooth approximation or passage to a simplex integral is
-needed.
--/
+/-! At scale 2^j T a divisor of logarithmic size at most 2^j T receives
+weight 2^(−j). Summing the layers gives linear growth in the first
+moment while the second moment stays bounded. -/
 
 namespace Goldbach.Weights
 open Finset Real
@@ -24,7 +17,6 @@ def levelSet (P : Finset ℕ) (t : ℝ) := P.powerset.filter (fun s => cost s �
 def harmonicMass (P : Finset ℕ) (t : ℝ) := ∑ s ∈ levelSet P t, voltage s
 def harmonicPrice (P : Finset ℕ) (b t : ℝ) := ∑ s ∈ levelSet P t, voltage s * price b s
 
-/-- Only constant-factor estimates are used, not asymptotic equivalents. -/
 structure LayerBounds (P : Finset ℕ) (b L c C T : ℝ) (J : ℕ) : Prop where
   primes : Primes P
   free : 0 ≤ b

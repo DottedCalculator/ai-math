@@ -1,10 +1,9 @@
 import Goldbach.GRH
 import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
 
-/-!
-Import the upstream solution, never the comparator's challenge statement.
-See scripts/install_upstream.py for the pinned closure of this module.
--/
+/-! The imported GRH theorem applies to primitive characters. The step
+to general characters is in Goldbach/GRH.lean. -/
+
 namespace Goldbach
 
 theorem primitiveGRH : PrimitiveGRH := by

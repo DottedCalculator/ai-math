@@ -2,16 +2,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.ModEq
 
-/-!
-# Theorem 1
-
-This file states the target using Mathlib alone. It can be read and
-typechecked independently of the proof archive. CheckGoldbach.lean proves
-that the statements inside the archive are equivalent to the two below.
-
-For the published version see
-https://github.com/DottedCalculator/ai-math/blob/a6dc748952a7cb9c9667d4847f56d704976c61da/Ternary_Goldbach__Large_Prime_Gaps.pdf
--/
+<<<<<<< HEAD
+/-! # Theorem 1 -/
+=======
+/-! # Theorem 1 -/
+>>>>>>> e1fc93a6278ad9e40f36071c5db2dbc5b5ac5a66
 
 namespace GoldbachPaper
 open Real
@@ -50,8 +45,7 @@ def FivePrimes (X c : ℝ) (N g p q r : ℕ) : Prop :=
   (∀ t ∈ [p,p+g,q,q+g], Isolated t (c * H X)) ∧
   Isolated r (c * H₀ X)
 
-/-- There are at least B distinct p, each with at least B distinct pairs
-(q,r). The predicate E is the extra condition on q in part (ii). -/
+/-- Each of at least B choices of p admits at least B pairs (q,r). -/
 def Representations (X c B : ℝ) (N g : ℕ) (E : ℕ → Prop) : Prop :=
   ∃ P : Finset ℕ, B ≤ P.card ∧ ∀ p ∈ P,
     ∃ S : Finset (ℕ × ℕ), B ≤ S.card ∧ ∀ qr ∈ S,

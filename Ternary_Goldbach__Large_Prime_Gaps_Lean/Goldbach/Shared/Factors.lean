@@ -1,13 +1,9 @@
 import Goldbach.Shared.Left
 
-/-!
-# Allocation of the Fourier coefficients to the two rows
+/-! The factors α and β split the cost of a rational frequency between
+the second and first rows. Their product is ρ at a small prime and xρ
+at a large prime. -/
 
-ρ bounds local coefficients of the row measures. The second row uses
-weights α for Bessel's inequality. The first row pays the remaining
-factor β, including one extra x at each large prime. On the diagonal
-the two costs multiply to at least ρ.
--/
 namespace Goldbach.Shared
 open Finset Weights Real
 noncomputable section

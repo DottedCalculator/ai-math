@@ -1,13 +1,7 @@
 import Goldbach.Statement
 
-/-!
-# Arithmetic of the two rows
-
-All results in this file are unconditional. In particular the coprimality
-hypothesis in Theorem 1(i) is necessary as soon as the third prime exceeds
-the gap, and the prime-power prescription in (ii) implies both stated
-divisibilities.
--/
+/-! If both pairs are symmetric then r ≡ N−2 modulo g. When r > g,
+primality of r forces gcd(g,N−2) = 1. -/
 
 namespace Goldbach
 variable {p q r g N a b d : ℕ}

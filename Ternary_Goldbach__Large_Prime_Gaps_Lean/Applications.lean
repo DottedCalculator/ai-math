@@ -2,13 +2,11 @@ import Verified
 import Goldbach.Consequences
 import Goldbach.Divisors
 
-/-! # Corollaries of the checked pair theorem -/
 namespace Goldbach
 
 theorem abstract_count : AbstractCount := count_of_theorem1 theorem1_ii
 
-/-- In particular there is a representation for every sufficiently large odd N.
-The statement uses only the standard library and Mathlib vocabulary. -/
+/-- Existence for each sufficiently large odd integer. -/
 theorem consecutive_ternary_goldbach :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Odd N →
       ∃ g p q r : ℕ, 0 < g ∧ Even g ∧ N = (p+g)+q+r ∧ N = p+(q+g)+r ∧

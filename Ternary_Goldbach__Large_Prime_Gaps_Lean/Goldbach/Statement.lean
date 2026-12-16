@@ -11,14 +11,7 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Contrapose
 import Mathlib.Order.Filter.AtTopBot.Finite
 
-/-!
-# Theorem 1 of *Consecutive primes in ternary Goldbach representations*
-
-The parameter X is real. All primes, gaps and targets are natural numbers.
-Both clauses use nested finite sets of choices, not just a lower bound on
-the total number of triples. Only the second clause allows the family of
-gaps to depend on N.
--/
+/-! # Theorem 1 -/
 
 open Filter
 namespace Goldbach
@@ -52,8 +45,7 @@ def Signs (N g q : ℕ) : Prop :=
   ∀ t a : ℕ, t.Prime → t ^ a ∣ g →
     (¬ t ∣ N - 2 → q ≡ 1 [MOD t ^ a]) ∧ (t ∣ N - 2 → t ^ a ∣ q + 1)
 
-/-- All the requirements on an individual witness in part (i).
-Use the same positive c in all lower bounds by decreasing it if necessary. -/
+/-- The same c works for both isolation radii. -/
 structure Witness (X c : ℝ) (N g p q r : ℕ) : Prop where
   sum_left : N = (p + g) + q + r
   sum_right : N = p + (q + g) + r
@@ -83,15 +75,14 @@ structure Lengths (X c C : ℝ) (G : Finset ℕ) : Prop where
 def NearLinear (B : ℝ → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℝ in atTop, X ^ (1 - ε) ≤ B X
 
-/-- Published Theorem 1(i). In particular, G is chosen before N. -/
+/-- In (i) the choice of G precedes N. -/
 def Theorem1i : Prop :=
   ∃ (c C : ℝ) (B : ℝ → ℝ), 0 < c ∧ 0 < C ∧ NearLinear B ∧
     ∀ᶠ X : ℝ in atTop, ∃ G : Finset ℕ, Lengths X c C G ∧
       ∀ g ∈ G, ∀ N : ℕ, Target X N →
         Representations X c (B X) N g (fun _ => True)
 
-/-- Published Theorem 1(ii). Both the square and the prescribed signs
-are included, even though the former follows from the latter. -/
+/-- In (ii) G may depend on N. -/
 def Theorem1ii : Prop :=
   ∃ (c C : ℝ) (B : ℝ → ℝ), 0 < c ∧ 0 < C ∧ NearLinear B ∧
     ∀ᶠ X : ℝ in atTop, ∀ N : ℕ, Target X N →

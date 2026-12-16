@@ -1,14 +1,7 @@
 import Goldbach.Weights.Blocks
 
-/-!
-# Tensor perturbation for a polynomial indexed by labelled divisors
-
-For each prime the reference Gram matrix is diagonal. The mixed terms
-allow an arbitrary matrix on a set of perturbed primes. Dropping these
-primes from both flag sets only increases the coefficient envelope.
-This gives a bound in terms of the diagonal mass, even for a very large
-number of labels. All sets and estimates in this file are finite.
--/
+/-! Expand each local Gram matrix around its diagonal. A subset T
+records the primes where the error term is used. -/
 
 namespace Goldbach.Weights
 open Finset

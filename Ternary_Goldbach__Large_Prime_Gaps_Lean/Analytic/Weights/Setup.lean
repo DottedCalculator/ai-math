@@ -14,7 +14,7 @@ lemma totRatio_ge {Q : ℕ} (hq : 0 < Q) : 1 ≤ totRatio Q := by
   rw [totRatio,one_le_div (by positivity)]
   exact_mod_cast Nat.totient_le Q
 
-/-- Sizes are intentionally loose. Z is X^(1/16384); x is log X. -/
+/-- The parameters are x = log X and Z = X^(1/16384). -/
 structure Setup (D : Design) (X Z V : ℝ) (Q : ℕ) : Prop where
   margin : Margins X Z
   qpos : 0 < Q

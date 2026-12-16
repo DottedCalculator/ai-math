@@ -1,13 +1,7 @@
 import Analytic.Unsmooth
 import Goldbach.Progressions
 
-/-!
-# Primes in progressions, with a power saving for small moduli
-
-This is the transfer from the primitive Riesz estimate to the theta sum,
-uniform in the residue class and in the endpoint. Losses here are chosen
-to leave room for a large family of moduli in the sieve.
--/
+/-! The estimate is uniform in the residue class and the endpoint t ≤ X. -/
 
 namespace Goldbach.Analytic
 open Filter OAI.LargePrimeGaps Finset

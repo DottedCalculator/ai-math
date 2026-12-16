@@ -7,13 +7,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-# From polynomial growth to a uniform bound on a zero-free strip
-
-We need a power saving for very small moduli, not the sharp logarithmic
-factors in §4. Use a fixed disk to the right of 1/2 and a fixed vertical
-line to the left of 1. This loses some exponent but simplifies uniformity.
--/
+/-! A fixed disk in Re(s) > 1/2 gives a uniform bound on the logarithmic
+derivative along the shifted contour. -/
 
 namespace Goldbach.Analytic
 open Complex Metric

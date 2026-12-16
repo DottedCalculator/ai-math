@@ -1,11 +1,8 @@
 import Analytic.Progressions
 import VerifiedGRH
 
-/-!
-The quantitative progression theorem for §4. This includes a complete
-proof of its GRH input. No hypothesis on Dirichlet characters is passed
-to the final declaration.
--/
+/-! The progression estimate of §4 for moduli up to X^(1/256). -/
+
 namespace Goldbach
 
 theorem smallModulusPNT : SmallModulusPNT := Analytic.small_modulus dirichletGRH

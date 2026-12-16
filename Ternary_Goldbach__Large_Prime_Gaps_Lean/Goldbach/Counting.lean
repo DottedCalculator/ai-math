@@ -1,15 +1,9 @@
 import Goldbach.Selection
 import Goldbach.Scales
 
-/-!
-# Counting distinct lengths
+/-! For a fixed width g, the quotient g/(B j) determines j and lies
+between 1 and B. Thus at most B dilations give the same width. -/
 
-For a fixed B we supply one successful width g for every dilation B*j.
-A fixed g has at most B preimages because the quotient g/(B*j) determines j.
-The lower and upper ends of the interval of j are chosen independently of
-the target. This proves the positive proportion assertion, not just
-infinitely many lengths or one length per X.
--/
 namespace Goldbach
 open Finset Filter
 noncomputable section

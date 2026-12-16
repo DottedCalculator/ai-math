@@ -15,7 +15,6 @@ def quota : ℝ := 1/1048576
 lemma quota_pos : 0 < quota := by unfold quota; norm_num
 lemma quota_le : quota ≤ 1 := by unfold quota; norm_num
 
-/-- The fixed number of positive coordinates may be very large. -/
 theorem fixed_parameters (m : ℕ) :
     ∃ (k J : ℕ) (γ : ℝ), m+2 ≤ k ∧ 0 < J ∧ 0 < γ ∧
       2^J * γ ≤ quota/2 ∧

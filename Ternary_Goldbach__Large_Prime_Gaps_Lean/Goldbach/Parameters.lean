@@ -1,10 +1,8 @@
 import Goldbach.Exceptional
 
-/-! # An elementary choice of pre-sieving scale
+/-! With x = log X and u = ⌊x/(log x)²⌋, we have log u ≍ log x
+and the primorial of u is X^o(1). -/
 
-Here x = log X. We need a subpower modulus with log u comparable to log x,
-but not the sharper loss in Corollary 29. Thus u = floor(x / log² x) works.
--/
 namespace Goldbach
 open Real Filter Asymptotics
 noncomputable section

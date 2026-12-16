@@ -2,13 +2,9 @@ import Analytic.Third
 import Analytic.PreSieve
 import Goldbach.Wheel
 
-/-!
-# Reduction to one-dimensional sieve estimates
+/-! The two row estimates and the third-prime minorant use the same
+progression modulus Q. -/
 
-These are the inputs still to be supplied by divisor weights. No statement
-about an additive representation, a gap or a two-row mixing estimate
-appears in the hypotheses. The same Q is used for all three primes.
--/
 namespace Goldbach.Fourier
 open Filter Asymptotics Real Finset
 noncomputable section

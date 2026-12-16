@@ -1,11 +1,8 @@
 import Analytic.Weights.Harmonic
 
-/-! # Bounds on the number of labels at a single prime
+/-! Only primes above x^40 carry the extra labels for unwanted shifts.
+Their total local error is bounded by x^(−20). -/
 
-Ordinary primes see only the fixed set of boosting labels. A prime
-above x^40 may also see up to x cancelling labels. For these primes
-we need and obtain a much smaller total error.
--/
 namespace Goldbach.Weights
 open Filter Finset Real Asymptotics
 noncomputable section

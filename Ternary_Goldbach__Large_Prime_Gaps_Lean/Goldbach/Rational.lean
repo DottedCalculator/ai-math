@@ -1,13 +1,9 @@
 import Goldbach.Schur
 import Mathlib.Data.Rat.Lemmas
 
-/-!
-# Arithmetic of the rational Gram matrix
+/-! Fix r and group s by the denominators e of s and h of r−s.
+At most gcd(e,h) values of s in [0,1) have these denominators. -/
 
-Rather than enumerating the prime components of the frequencies in §7,
-group by L = lcm(den r, den s). For fixed r and fixed denominators e
-of s and h of r-s, there are at most gcd(e,h) possible s in [0,1).
--/
 namespace Goldbach.Rational
 open Finset
 noncomputable section

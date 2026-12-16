@@ -2,13 +2,9 @@ import Analytic.Residual
 import Analytic.RationalSchur
 import Goldbach.Sieve
 
-/-!
-# Uniform restriction of two sparse row measures to the rational spectrum
+/-! The coefficient bounds hold for the majorant μ. The selected
+measure inherits an energy bound by domination. -/
 
-Only a power bound on the individual Fourier coefficients of the majorant
-is required. We do not assume bounds on the coefficients after selecting
-the successful starts.
--/
 namespace Goldbach.Fourier
 open Finset Real ComplexConjugate OAI.Problem337.MinorArc
 noncomputable section

@@ -1,28 +1,8 @@
 import GoldbachTheorem1
 import Verified
 
-/-!
-# Check the public statement against the proof
-
-Put GoldbachLean-Strings.zip, GoldbachTheorem1.lean and CheckGoldbach.lean
-together in a fresh folder. With elan, Git, Python 3, unzip, tar and xz
-installed, run these commands from that folder.
-
-    unzip GoldbachLean-Strings.zip
-    cd GoldbachLean
-    bash scripts/verify.sh
-    lake env lean -R .. -o .lake/build/lib/lean/GoldbachTheorem1.olean ../GoldbachTheorem1.lean
-    lake env lean -R .. ../CheckGoldbach.lean
-
-The first file imports only Mathlib. Read its definitions against pages
-1–2. This file checks both directions of the correspondence and then proves
-the public theorem using the proof in the archive.
-
-Lean should print the public theorem without hypotheses and report only
-propext, Classical.choice and Quot.sound. For an additional replay of the
-proof archive in a fresh Lean kernel environment, use the command
-`lake env leanchecker --fresh ReflectedStrings` after building.
--/
+/-! The equivalences below compare GoldbachTheorem1.lean with the two
+statements in Goldbach/Statement.lean. -/
 
 namespace GoldbachPaper
 open Filter

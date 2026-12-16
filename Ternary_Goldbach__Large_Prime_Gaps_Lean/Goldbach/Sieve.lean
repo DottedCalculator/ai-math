@@ -2,18 +2,9 @@ import Goldbach.Exclusions
 import Goldbach.Marking
 import Goldbach.Mixing
 
-/-!
-# Finite sieve inputs for a single frame
-
-The interface separates three problems. The preliminary sieve must work
-for arbitrary bounded lists of forbidden residues. The row estimates are
-one-dimensional first moments and leakage bounds. The last input is a
-spectral approximation to a minorant for an isolated third prime.
-
-The input does not ask for a gap, an aligned pair, or a representation
-of N. The selection, congruences, geometry and counting are proved here
-and in the imported modules.
--/
+/-! A frame fixes the offsets of the candidate primes. The preliminary
+sieve chooses residue classes, then the two row measures select an
+edge. Mixing supplies the isolated third prime. -/
 
 namespace Goldbach
 open Finset Filter Asymptotics

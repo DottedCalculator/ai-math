@@ -1,13 +1,8 @@
 import Goldbach.Assembly
 
-/-!
-# Weighted extraction, specialized to Theorem 1
+/-! A lower bound on a weighted average and an upper bound on each
+atom give a lower bound on the number of successful starts. -/
 
-Unlike Corollary 29, Theorem 1 does not require the same first *pair*
-to work for a power-sized list of targets. Therefore a lower bound on
-one bilinear average per target suffices. We keep the two lower bounds
-on the numbers of choices separate.
--/
 namespace Goldbach
 open Finset
 noncomputable section

@@ -1,7 +1,6 @@
 import Applications
 import Analytic.Shared.Advance
 
-/-! # Sharing the first pair in advance -/
 namespace Goldbach
 
 theorem first_pair_distributions : Shared.Pools :=
@@ -12,7 +11,7 @@ X^(1/65536) targets. The family of lengths is chosen before that set. -/
 theorem shared_first_pairs : Shared.Simultaneous :=
   Shared.simultaneous first_pair_distributions
 
-/-- One family of lengths works for simultaneous targets and preselected lists. -/
+/-- The same lengths work for both choices of first pairs. -/
 theorem advance_pairs : Shared.SharedFamilies :=
   Shared.advance_and_shared first_pair_distributions
 
