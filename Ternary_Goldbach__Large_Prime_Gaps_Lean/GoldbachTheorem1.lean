@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.ModEq
 
 /-!
-# Theorem 1, pages 1–2 of Alexander Wang's paper
+# Theorem 1
 
 This file states the target using Mathlib alone. It can be read and
 typechecked independently of the proof archive. CheckGoldbach.lean proves
