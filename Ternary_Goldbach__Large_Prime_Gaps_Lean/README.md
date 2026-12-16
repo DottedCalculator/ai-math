@@ -1,6 +1,6 @@
 # Consecutive primes in ternary Goldbach representations
 
-Lean proofs for [https://github.com/DottedCalculator/ai-math/blob/093760d2e0ebbd2ab6e638757656f6dbbf677c94/Ternary_Goldbach__Large_Prime_Gaps.pdf](https://github.com/DottedCalculator/ai-math/blob/093760d2e0ebbd2ab6e638757656f6dbbf677c94/Ternary_Goldbach__Large_Prime_Gaps.pdf).
+Lean proofs for [the paper](../Ternary_Goldbach__Large_Prime_Gaps.pdf).
 
 [GoldbachTheorem1.lean](GoldbachTheorem1.lean) states both parts of Theorem 1.
 [ThreePairStatement.lean](ThreePairStatement.lean) states the three-pair results.
