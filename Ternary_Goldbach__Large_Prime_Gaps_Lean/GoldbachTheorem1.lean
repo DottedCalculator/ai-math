@@ -2,11 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.ModEq
 
-<<<<<<< HEAD
-/-! # Theorem 1 -/
-=======
-/-! # Theorem 1 -/
->>>>>>> e1fc93a6278ad9e40f36071c5db2dbc5b5ac5a66
 
 namespace GoldbachPaper
 open Real
