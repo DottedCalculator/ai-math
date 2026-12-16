@@ -101,15 +101,15 @@ theorem good_amplitude {k : ℕ} (H : Positive P k a R)
 theorem bad_amplitude {k : ℕ} (H : Profile P k a b R)
     (h : Hits P I r n x) (hlog : ∀ p ∈ P, log x/2 ≤ log p)
     (hl : 10 ≤ log x) (hx : 1 ≤ x) (hv : ∑ p ∈ P, v p ≤ 8*x/log x)
-    (hi : (I.card:ℝ) ≤ x) (hb : b = log x ^ 2) (hr : R ≤ x) :
+    (hi : (I.card:ℝ) ≤ x) (hb : log x ^ 2 ≤ b) (hr : R ≤ x) :
     |amplitude (I ×ˢ P) r (coeff I a b R) n| ≤ exp (3*x/log x) := by
   have hl0 : 0 < log x := by linarith
   have hx0 : 0 < x := by linarith
   have hs : ∀ A ⊆ I ×ˢ P, load b A ≤ R → (2 * log x) * A.card ≤ 2*x/log x := by
     intro A _ hh
-    rw [load,hb] at hh
+    rw [load] at hh
     rw [le_div_iff₀ hl0]
-    linarith only [hh,hr,cost_nonneg A]
+    linarith only [hh,hr,cost_nonneg A,mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg A.card)]
   apply (amplitude_bound H r n I (2*log x) _ (by positivity) hs).trans
   rw [exp_le_exp,exp_neg,two_mul (log x),exp_add,exp_log hx0]
   have hh := h.basis_sum H.primes hlog hl0 hv
@@ -129,7 +129,7 @@ theorem Design.cap (D : Design) {J : Finset ℕ} (hd : Disjoint I J)
     (ha : Hits D.P I r n D.x) (hc : Hits D.B J r n D.x)
     (hlog : ∀ p ∈ D.P, log D.x/2 ≤ log p)
     (hl : 10 ≤ log D.x) (hv : ∑ p ∈ D.P, v p ≤ 8*D.x/log D.x)
-    (hb : D.b = log D.x ^ 2) (hr : D.R ≤ D.x) :
+    (hb : log D.x ^ 2 ≤ D.b) (hr : D.R ≤ D.x) :
     D.weight I J r n ≤ exp (capLog D.k D.x) := by
   have hbp := D.env.sub
   have h₁ := good_amplitude D.good ha hlog (by linarith) hv

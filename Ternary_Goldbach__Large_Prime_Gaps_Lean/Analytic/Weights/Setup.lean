@@ -26,7 +26,7 @@ structure Setup (D : Design) (X Z V : ℝ) (Q : ℕ) : Prop where
   kle : (D.k:ℝ) ≤ D.x
   span : H X ≤ Z
   span₀ : H₀ X ≤ Z
-  b : D.b = log D.x ^ 2
+  b : log D.x ^ 2 ≤ D.b
   R : D.R ≤ D.x
   moduli : Q * D.modLimit ≤ Z
   cost : 8 * (1+D.x) * D.sumLimit ≤ Z

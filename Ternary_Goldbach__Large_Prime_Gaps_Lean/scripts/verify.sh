@@ -12,6 +12,6 @@ tar -xJf vendor/sources.tar.xz -C .lake/upstream
 if [[ ${1:-} != --skip-cache ]]; then
   lake exe cache get
 fi
-lake build Goldbach Analytic Verified Applications SharedPairs ReflectedStrings
+lake build Goldbach Analytic Verified Applications SharedPairs ReflectedStrings ThreePairs CheckGoldbach CheckThreePairs
 lake env lean Audit.lean | tee .lake/audit.log
 python3 scripts/check_audit.py

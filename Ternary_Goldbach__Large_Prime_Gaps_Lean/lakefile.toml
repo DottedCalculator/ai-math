@@ -42,3 +42,18 @@ name = "SharedPairs"
 
 [[lean_lib]]
 name = "ReflectedStrings"
+
+[[lean_lib]]
+name = "ThreePairs"
+
+[[lean_lib]]
+name = "ThreePairStatement"
+
+[[lean_lib]]
+name = "CheckThreePairs"
+
+[[lean_lib]]
+name = "GoldbachTheorem1"
+
+[[lean_lib]]
+name = "CheckGoldbach"

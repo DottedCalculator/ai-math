@@ -1,3 +1,6 @@
+import CheckThreePairs
+import CheckGoldbach
+import ThreePairs
 import ReflectedStrings
 import SharedPairs
 import Applications
@@ -74,3 +77,57 @@ import Verified
 #print Goldbach.Strings.StringTheorem
 #check Goldbach.reflected_strings
 #print axioms Goldbach.reflected_strings
+
+#print Goldbach.Triple.SixPrimes
+#print Goldbach.Triple.Triples
+#print Goldbach.Triple.Lengths
+#print Goldbach.Triple.ThreePairs
+#check Goldbach.three_pairs
+#print axioms Goldbach.Triple.transfer
+#print axioms Goldbach.Triple.engine
+#print axioms Goldbach.three_pairs
+#print Goldbach.Triple.allOne
+#print Goldbach.Triple.FactorialPairs
+#check Goldbach.factorial_three_pairs
+#print axioms Goldbach.factorial_three_pairs
+
+#print GoldbachPaper.Three.Six
+#print GoldbachPaper.Three.General
+#print GoldbachPaper.Three.Factorial
+#check GoldbachPaper.Three.general
+#check GoldbachPaper.Three.factorial
+#print axioms GoldbachPaper.Three.general_iff
+#print axioms GoldbachPaper.Three.factorial_iff
+#print axioms GoldbachPaper.Three.general
+#print axioms GoldbachPaper.Three.factorial
+#print axioms GoldbachPaper.checked
+
+#print GoldbachPaper.Three.M
+#print GoldbachPaper.Three.Quantitative
+#print GoldbachPaper.Three.QuantitativeFactorial
+#check Goldbach.three_pairs_quantitative
+#check Goldbach.factorial_three_pairs_quantitative
+#print axioms Goldbach.three_pairs_quantitative
+#print axioms Goldbach.factorial_three_pairs_quantitative
+#print axioms GoldbachPaper.Three.quantitative_iff
+#print axioms GoldbachPaper.Three.quantitative_factorial_iff
+#print axioms GoldbachPaper.Three.quantitative
+#print axioms GoldbachPaper.Three.quantitative_factorial
+
+#print GoldbachPaper.Three.FactorialGapPowers
+#print Goldbach.Power.Congruences
+#check Goldbach.factorial_gap_powers
+#check GoldbachPaper.Three.factorial_gap_powers
+#print axioms Goldbach.Power.schedule
+#print axioms Goldbach.Power.engine
+#print axioms Goldbach.factorial_gap_powers
+#print axioms GoldbachPaper.Three.factorial_gap_powers_iff
+#print axioms GoldbachPaper.Three.factorial_gap_powers
+
+#print GoldbachPaper.Three.InProgression
+#print GoldbachPaper.Three.UnderCondition
+#check GoldbachPaper.Three.under_condition
+#print axioms Goldbach.three_pairs_under_condition
+#print axioms GoldbachPaper.Three.progression_iff
+#print axioms GoldbachPaper.Three.under_condition_iff
+#print axioms GoldbachPaper.Three.under_condition

@@ -82,16 +82,16 @@ lemma recover (hQ : Q ≠ 0) (hD : D ∣ Q)
   rw [Nat.ModEq.comm,Nat.modEq_iff_dvd' h,Nat.dvd_iff_prime_pow_dvd_dvd]
   exact fun t n ht hn => (hpow t n ht hn).symm.dvd'
 
-lemma congr_control {v : ℕ → ℕ} {t b x s j : ℕ} (hzu : z ≤ u)
+lemma congr_control_at {v : ℕ → ℕ} {t b x s j : ℕ} (hzu : z ≤ u)
     (huQ : ∀ p : ℕ, p.Prime → p ≤ u → p ∣ Q)
-    (hb : ∀ p : ℕ, p.Prime → p ∣ Q → b ≡ prescribe D z ex v t p [MOD p])
+    (hb : ∀ p : ℕ, p.Prime → p ∣ Q → (p ≤ z ∨ p ∣ j) → b ≡ prescribe D z ex v t p [MOD p])
     (hx : x ≡ b [MOD Q]) (hs : Q.Coprime s)
     (he : s + centerShift D t = x + j) : Possible D z u ex v j t := by
   constructor
   · intro p hp hpz ht
     have hd := huQ p hp (hpz.trans hzu)
     have ha : x ≡ v p [MOD p] := by
-      simpa [prescribe,not_lt.mpr hpz] using (hx.of_dvd hd).trans (hb p hp hd)
+      simpa [prescribe,not_lt.mpr hpz] using (hx.of_dvd hd).trans (hb p hp hd (Or.inl hpz))
     have hu : centerShift D t ≡ v p + j [MOD p] := by
       rw [centerShift,add_comm]
       exact (ht.add_right _).trans (minusMod_spec hp.pos _ _)
@@ -103,11 +103,18 @@ lemma congr_control {v : ℕ → ℕ} {t b x s j : ℕ} (hzu : z ≤ u)
     have hd := huQ p hp hpu
     have ha : x ≡ centerShift D t [MOD p] := by
       simpa only [prescribe,ite_eq_left (show z < p ∧ ¬p ∣ D ∧ avoids ex p (centerShift D t)
-        from ⟨hpz,hnd,hallow⟩)] using (hx.of_dvd hd).trans (hb p hp hd)
+        from ⟨hpz,hnd,hallow⟩)] using (hx.of_dvd hd).trans (hb p hp hd (Or.inr hpj))
     have hh : s + centerShift D t ≡ 0 + centerShift D t [MOD p] := by
       rw [he,add_comm 0]; exact ha.add hpj.modEq_zero_nat
     exact hp.coprime_iff_not_dvd.mp (hs.of_dvd_left hd)
       (Nat.modEq_zero_iff_dvd.mp (Nat.ModEq.add_right_cancel' _ hh))
+
+lemma congr_control {v : ℕ → ℕ} {t b x s j : ℕ} (hzu : z ≤ u)
+    (huQ : ∀ p : ℕ, p.Prime → p ≤ u → p ∣ Q)
+    (hb : ∀ p : ℕ, p.Prime → p ∣ Q → b ≡ prescribe D z ex v t p [MOD p])
+    (hx : x ≡ b [MOD Q]) (hs : Q.Coprime s)
+    (he : s + centerShift D t = x + j) : Possible D z u ex v j t :=
+  congr_control_at hzu huQ (fun p hp hd _ => hb p hp hd) hx hs he
 
 end Translation
 end Goldbach

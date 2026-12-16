@@ -84,30 +84,27 @@ lemma layer_size (hl : 12 ≤ log x) (ht : log x ^ 6 ≤ t) :
   exact ⟨h₁,by nlinarith [mul_le_mul_of_nonneg_right h3 (show 0 ≤ log x ^ 3 by positivity)],by linarith⟩
 
 /-- The same estimates work for both the boosting and cancelling sets. -/
-structure Band (P : Finset ℕ) (x R : ℝ) : Prop where
+structure Band (P : Finset ℕ) (x R : ℝ) (cutoff : ℕ := screen x) : Prop where
+  screen_le : (cutoff:ℝ) ≤ x
   huge : 2 ≤ x
   logs : 12 ≤ log x
-  cut : log x / 2 ≤ log (screen x)
+  cut : log x / 2 ≤ log cutoff
   limit : R ≤ x
   primes : Primes P
-  above : ∀ p ∈ P, screen x < p
+  above : ∀ p ∈ P, cutoff < p
   cover : ∀ p : ℕ, p.Prime → x^40 < (p:ℝ) → (p:ℝ) ≤ exp R → p ∈ P
 
 namespace Band
-variable (h : Band P x R)
+variable {cutoff : ℕ} (h : Band P x R cutoff)
 include h
 
 lemma large_log {p : ℕ} (hp : p ∈ P) : log x/2 ≤ log p := by
-  have he : 0 < (screen x:ℝ) := by
+  have he : 0 < (cutoff:ℝ) := by
     by_contra! h0
     have hl := h.cut
     rw [le_antisymm h0 (Nat.cast_nonneg _),log_zero] at hl
     linarith [h.logs]
   exact h.cut.trans (log_le_log he (Nat.cast_le.mpr (h.above _ hp).le))
-
-lemma screen_le : (screen x:ℝ) ≤ x := by
-  have hx : 0 ≤ x := by linarith [h.huge]
-  exact (screen_upper hx).trans (div_le_self hx (by nlinarith [h.logs]))
 
 lemma below (ht : log x ^ 6 ≤ t) (hr : t ≤ R) :
     lowerC * t / log x ≤ harmonicMass P t := by
@@ -153,27 +150,27 @@ lemma below (ht : log x ^ 6 ≤ t) (hr : t ≤ R) :
   nlinarith only [he,show 0 ≤ t by linarith]
 
 lemma above_bounds (ht : log x ^ 6 ≤ t) (hr : t ≤ R) :
-    euler (primeSlice (screen x) ⌊exp t⌋₊) ≤ 4 * exp 6 * t / log x ∧
-    ∑ p ∈ primeSlice (screen x) ⌊exp t⌋₊, v p ≤ 4 * log x := by
+    euler (primeSlice cutoff ⌊exp t⌋₊) ≤ 4 * exp 6 * t / log x ∧
+    ∑ p ∈ primeSlice cutoff ⌊exp t⌋₊, v p ≤ 4 * log x := by
   obtain ⟨hl,_,ht0⟩ := layer_size h.logs ht
   obtain ⟨hm,hml,hmu⟩ := log_exp_floor (show 4 ≤ t by linarith)
   have hx : 1 ≤ x := by linarith [h.huge]
-  refine ⟨?_,v_sum_bound (show primeSlice (screen x) ⌊exp t⌋₊ ⊆ (⌊exp t⌋₊).primesLE from
+  refine ⟨?_,v_sum_bound (show primeSlice cutoff ⌊exp t⌋₊ ⊆ (⌊exp t⌋₊).primesLE from
     sdiff_subset) h.logs hx hm (hmu.trans (hr.trans h.limit))⟩
-  have hs : screen x ≤ ⌊exp t⌋₊ := by
+  have hs : cutoff ≤ ⌊exp t⌋₊ := by
     apply Nat.le_floor
     exact h.screen_le.trans ((log_le_iff_le_exp (by linarith : 0 < x)).mp
       (by linarith [h.logs]))
   have hlo := h.cut.trans (euler_lower _)
   have he := mul_le_mul_of_nonneg_left hlo
-    (euler_pos (slice_primes (screen x) ⌊exp t⌋₊)).le
+    (euler_pos (slice_primes cutoff ⌊exp t⌋₊)).le
   rw [euler_split hs] at he
   rw [le_div_iff₀ (by linarith [h.logs])]
   have hu := (euler_upper hm).trans
     (mul_le_mul_of_nonneg_left (by linarith : 1+log ⌊exp t⌋₊ ≤ 2*t) (exp_pos 6).le)
   linarith only [he, hu]
 
-lemma layers {J : ℕ} {T : ℝ} (hb : 0 ≤ b) (hbl : b ≤ log x ^ 2)
+lemma flexible_layers {J : ℕ} {T : ℝ} (hb : 0 ≤ b) (hbl : b*(4*log x) ≤ T)
     (hj : 0 < J) (ht : log x ^ 6 ≤ T) (hr : 2^J*T ≤ R) :
     LayerBounds P b (log x) lowerC upperC T J := by
   have hl : 0 < log x := by linarith [h.logs]
@@ -195,18 +192,25 @@ lemma layers {J : ℕ} {T : ℝ} (hb : 0 ≤ b) (hbl : b ≤ log x ^ 2)
   obtain ⟨he,hs⟩ := h.above_bounds h₁ h₂
   let u := 2^j*T
   have hu : 0 < u := by unfold u; positivity
-  have hf : u + b * (∑ p ∈ primeSlice (screen x) ⌊exp u⌋₊, v p) ≤ 2*u := by
-    have h3 : 4*log x^3 ≤ u := (layer_size h.logs h₁).2.1
-    have h4 := mul_le_mul_of_nonneg_left hs hb
-    have h5 := mul_le_mul_of_nonneg_right hbl (show 0 ≤ 4*log x by positivity)
+  have hf : u + b * (∑ p ∈ primeSlice cutoff ⌊exp u⌋₊, v p) ≤ 2*u := by
+    have h3 : T ≤ u := le_mul_of_one_le_left ht0.le (one_le_pow₀ (by norm_num))
+    have h4 := (mul_le_mul_of_nonneg_left hs hb).trans hbl
     unfold u at *
-    linarith only [h3,h4,h5]
+    linarith only [h3,h4]
   apply (upper_price h.primes h.above u hu.le hb).trans
   apply (mul_le_mul hf he (euler_pos (slice_primes _ _)).le (by positivity)).trans
   change 2*u * (4 * exp 6 * u / log x) ≤ upperC * u^2 / log x
   rw [←mul_div_assoc,upperC]
   apply div_le_div_of_nonneg_right _ hl.le
   nlinarith only [show 0 ≤ exp 6 * u^2 by positivity]
+
+lemma layers {J : ℕ} {T : ℝ} (hb : 0 ≤ b) (hbl : b ≤ log x ^ 2)
+    (hj : 0 < J) (ht : log x ^ 6 ≤ T) (hr : 2^J*T ≤ R) :
+    LayerBounds P b (log x) lowerC upperC T J := by
+  have hl : 0 < log x := by linarith [h.logs]
+  apply h.flexible_layers hb _ hj ht hr
+  linarith only [mul_le_mul_of_nonneg_right hbl (show 0 ≤ 4*log x by positivity),
+    (layer_size h.logs ht).2.1]
 
 end Band
 end

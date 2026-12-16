@@ -20,8 +20,8 @@ lemma available_iff : p ∈ available Z Q ↔ p.Prime ∧ (p:ℝ) ≤ Z^32 ∧ �
 lemma high_sub : highPrimes x P ⊆ P := filter_subset _ _
 lemma high_min (h : p ∈ highPrimes x P) : x^40 < (p:ℝ) := (mem_filter.mp h).2
 
-lemma high_band (h : Band P x (quota*x)) : Band (highPrimes x P) x (quota*x) :=
-  ⟨h.huge,h.logs,h.cut,h.limit,h.primes.sub high_sub,
+lemma high_band {u : ℕ} (h : Band P x (quota*x) u) : Band (highPrimes x P) x (quota*x) u :=
+  ⟨h.screen_le,h.huge,h.logs,h.cut,h.limit,h.primes.sub high_sub,
     fun p hp => h.above p (high_sub hp), fun p hp h₁ h₂ =>
     mem_filter.mpr ⟨h.cover p hp h₁ h₂,h₁⟩⟩
 
@@ -42,7 +42,7 @@ lemma Wide.ambient (w : Wide k x) (hA : 0 < A) (ha : (A:ℝ) ≤ x^4)
   have hxl : 0 ≤ x := by linarith
   have hu : (screen x:ℝ) ≤ x :=
     (screen_upper hxl).trans (div_le_self hxl (by nlinarith [w.logx]))
-  refine ⟨by linarith [w.huge],w.logx,w.cut,mul_le_of_le_one_left hxl quota_le,
+  refine ⟨hu,by linarith [w.huge],w.logx,w.cut,mul_le_of_le_one_left hxl quota_le,
     fun p h => (available_iff.mp h).1,?_,?_⟩
   · intro p hp
     obtain ⟨hp,_,hd⟩ := available_iff.mp hp
@@ -122,7 +122,7 @@ theorem tuned_designs (m : ℕ) :
     have hx0 : 0 < x := w.pos
     nlinarith [Nat.cast_nonneg (α:=ℝ) m]
   refine ⟨D,rfl,rfl,tune,M,hq,hqz,rfl,w.huge,by exact le_trans (by norm_num : (10:ℝ) ≤ 12) w.logx,
-    show 2 ≤ k by omega,w.kle,hh.trans hs,h₀.trans hs,rfl,hp.limit,hm,(w.cost_bound hA hax).trans_eq hZ.symm,
+    show 2 ≤ k by omega,w.kle,hh.trans hs,h₀.trans hs,le_rfl,hp.limit,hm,(w.cost_bound hA hax).trans_eq hZ.symm,
     fun p h => (available_iff.mp h).2.2,fun p h => (available_iff.mp h).2.1,
     fun p h => hp.large_log h,?_,?_,?_,w.allowance hA hax,hpush'⟩
   · intro p h he
