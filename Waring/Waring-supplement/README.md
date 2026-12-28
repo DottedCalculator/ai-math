@@ -20,7 +20,7 @@ python -B check_bounds.py
 
 These commands check the tabulated values against stored records, recompute the first ten words and verify the inequalities that use the tables. The programs read the tables directly from `Waring.tex`.
 
-### Section 2, pages 3–4
+### Section 2 — The finite range
 
 | Calculation | Program | What it checks |
 |---|---|---|
@@ -33,19 +33,19 @@ For the last six rows the two extractions start from the same power of 3. For an
 
 ### The bounds for the integral
 
-The page numbers locate the references to the programs in the 149-page manuscript. The command `python -B check_bounds.py` also runs the checks in `check_heights.py`.
+The command `python -B check_bounds.py` also runs the checks in `check_heights.py`.
 
 | Paper | Calculation | Program and routine |
 |---|---|---|
-| Section 5, pp. 8, 10 | Bernstein coefficients, the seven overlap directions, tangent bounds and the three moments | [check_bounds.py](check_bounds.py) — `degrees`, `overlaps`, `tangents`, `sums` |
-| Section 6, p. 12 | Local bound of 57,086 | [check_heights.py](check_heights.py) — `local` |
-| Section 7 and Appendices E–F, pp. 13, 54, 58, 66 | Profile estimates, supporting inequalities and the five rounded bounds on the list costs | [check_heights.py](check_heights.py) — `flag_prices` |
-| Section 8, p. 15 | The coefficient 0.124 and the final comparison | [check_bounds.py](check_bounds.py) — `upper` |
-| Appendix I, p. 106 | Recurrence on 38 subintervals of [0, 0.38] and the choice between adjacent radii | [check_heights.py](check_heights.py) — `_chain_rec`, `_chain_price` |
-| Appendix J, pp. 110–111, 115–117 | Interval data, the two summary tables, multiplicities and final profile bounds | [check_profiles.py](check_profiles.py) — `geometry`, `leakage`, `angles`, `quadrature`, `constants`, `main` |
-| Appendix K, p. 117 | Numerical inequalities for the common degree bound | [check_polynomials.py](check_polynomials.py) — `check` |
-| Appendix L, pp. 130–131 | Input norms and the two radii | [check_heights.py](check_heights.py) — `local_joint`, `two_radii` |
-| Appendix M, pp. 142–143, 147, 149 | Primitive maxima, the four chain lengths, propagation of the bounds and the cost of the preliminary pairs | [check_heights.py](check_heights.py) — `tower_per_chain`, `preliminary_pairs` |
+| Section 5 | Bernstein coefficients, the seven overlap directions, tangent bounds and the three moments | [check_bounds.py](check_bounds.py) — `degrees`, `overlaps`, `tangents`, `sums` |
+| Section 6 | Local bound of 57,086 | [check_heights.py](check_heights.py) — `local` |
+| Section 7 and Appendices E–F | Profile estimates, supporting inequalities and the five rounded bounds on the list costs | [check_heights.py](check_heights.py) — `flag_prices` |
+| Section 8 | The coefficient 0.124 and the final comparison | [check_bounds.py](check_bounds.py) — `upper` |
+| Appendix I | Recurrence on 38 subintervals of [0, 0.38] and the choice between adjacent radii | [check_heights.py](check_heights.py) — `_chain_rec`, `_chain_price` |
+| Appendix J | Interval data, the two summary tables, multiplicities and final profile bounds | [check_profiles.py](check_profiles.py) — `geometry`, `leakage`, `angles`, `quadrature`, `constants`, `main` |
+| Appendix K | Numerical inequalities for the common degree bound | [check_polynomials.py](check_polynomials.py) — `check` |
+| Appendix L | Input norms and the two radii | [check_heights.py](check_heights.py) — `local_joint`, `two_radii` |
+| Appendix M | Primitive maxima, the four chain lengths, propagation of the bounds and the cost of the preliminary pairs | [check_heights.py](check_heights.py) — `tower_per_chain`, `preliminary_pairs` |
 
 The lower sum is 80,086 + 8,702 + 283 − 38 − 1,327 = 87,706. The upper estimate rounds up to 87,554. The paper uses the weaker bounds 87,700 and 87,570. The programs check the arithmetic. The proofs of the estimates to which it is applied are in the paper.
 
