@@ -45,7 +45,7 @@ prove equivalence with the separate statements. The main declarations are
 | Result | Declaration |
 | --- | --- |
 | Theorem 1 | `GoldbachPaper.checked` |
-| Theorem 22, equation (12.1) | `GoldbachPaper.Three.quantitative` |
+| Theorem 22, equation (12.1) | `GoldbachPa per.Three.quantitative` |
 | Theorem 22 under (1.7) | `GoldbachPaper.Three.under_condition` |
 | Corollary 26 | `GoldbachPaper.Three.factorial_gap_powers` |
 
