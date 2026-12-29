@@ -1,3 +1,3 @@
-The paper proves the ideal Waring conjecture. For every positive integer $k$, every positive integer can be written as a sum of at most $2^k+\left\lfloor\left(\frac32\right)^k\right\rfloor$ perfect $k$th powers.
+The paper proves the ideal Waring conjecture. For every positive integer $k$, every positive integer can be written as a sum of at most $2^k+\left\lfloor\left(\frac32\right)^k\right\rfloor$ perfect $k$-th powers.
 
 The proof shows that the distance between $\left(\frac32\right)^k$ and the nearest integer is greater than $\left(\frac34\right)^k$ for all $k\geq 8$. The inequality is proven for $k\leq3.29\cdot10^{11}$ using a Python script, and `Waring.pdf` supplies the argument for all $k>3.29\cdot10^{11}$ based on the recent proof of the abc conjecture. The proof relies on some Python scripts in `Waring-supplement`.
